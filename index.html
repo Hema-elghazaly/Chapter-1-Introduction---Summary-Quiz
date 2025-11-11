@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operating Systems - Chapter 1 Summary & Quiz</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: linear-gradient(135deg, #2c3e50, #4a6491);
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+        border-radius: 0 0 10px 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      .nav-tabs {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .tab-btn {
+        color: rgb(255, 145, 0);
+        font-weight: bold;
+        padding: 12px 25px;
+        background: none;
+        border: none;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+      }
+
+      .tab-btn.active {
+        border-bottom: 3px solid #3498db;
+        color: #3498db;
+        font-weight: bold;
+      }
+
+      .tab-btn:hover {
+        background-color: #f0f0f0;
+      }
+
+      .tab-content {
+        display: none;
+        padding: 30px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #eee;
+      }
+
+      h3 {
+        color: #3498db;
+        margin: 25px 0 15px;
+      }
+
+      .summary-section {
+        margin-bottom: 30px;
+      }
+
+      .summary-section ul {
+        padding-left: 20px;
+        margin-bottom: 15px;
+      }
+
+      .summary-section li {
+        margin-bottom: 8px;
+      }
+
+      .highlight {
+        background-color: #fff9e6;
+        padding: 15px;
+        border-left: 4px solid #f1c40f;
+        margin: 15px 0;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .quiz-container {
+        counter-reset: question;
+      }
+
+      .question {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        position: relative;
+      }
+
+      .question::before {
+        counter-increment: question;
+        content: "Q" counter(question) ": ";
+        font-weight: bold;
+        color: #3498db;
+      }
+
+      .options {
+        margin: 15px 0;
+      }
+
+      .option {
+        display: block;
+        margin: 10px 0;
+        padding: 10px 15px;
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .option:hover {
+        background: #e9ecef;
+      }
+
+      .option.selected {
+        background: #d1ecf1;
+        border-color: #bee5eb;
+      }
+
+      .option.correct {
+        background: #d4edda;
+        border-color: #c3e6cb;
+      }
+
+      .option.incorrect {
+        background: #f8d7da;
+        border-color: #f5c6cb;
+      }
+
+      .feedback {
+        padding: 10px 15px;
+        margin-top: 10px;
+        border-radius: 4px;
+        display: none;
+      }
+
+      .feedback.correct {
+        background: #d4edda;
+        color: #155724;
+        display: block;
+      }
+
+      .feedback.incorrect {
+        background: #f8d7da;
+        color: #721c24;
+        display: block;
+      }
+
+      .correct-answer {
+        font-weight: bold;
+        margin-top: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+      }
+
+      button {
+        padding: 12px 25px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.3s ease;
+      }
+
+      button:hover {
+        background: #2980b9;
+      }
+
+      button:disabled {
+        background: #bdc3c7;
+        cursor: not-allowed;
+      }
+
+      .results {
+        text-align: center;
+        padding: 30px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-top: 30px;
+        display: none;
+      }
+
+      .score {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #2c3e50;
+        margin: 20px 0;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background: #ecf0f1;
+        border-radius: 5px;
+        margin: 20px 0;
+        overflow: hidden;
+      }
+
+      .progress {
+        height: 100%;
+        background: #3498db;
+        width: 0%;
+        transition: width 0.5s ease;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding: 20px;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 10px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .tab-btn {
+          padding: 10px 15px;
+          font-size: 1rem;
+        }
+
+        .tab-content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>Operating Systems</h1>
+        <p class="subtitle">Chapter 1: Introduction - Summary & Quiz</p>
+        <p style="color: #f1c40f; font-weight: bold;">Eng \ Ebrahim Elghazaly </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="summary">
+          Chapter Summary
+        </button>
+        <button class="tab-btn" data-tab="quiz">50-Question Quiz</button>
+      </div>
+
+      <div id="summary" class="tab-content active">
+        <h2>Chapter 1: Introduction to Operating Systems</h2>
+
+        <div class="summary-section">
+          <h3>What is an Operating System?</h3>
+          <p>
+            An operating system is a program that acts as an intermediary
+            between a user of a computer and the computer hardware. The main
+            goals of an OS are:
+          </p>
+          <ul>
+            <li>Execute user programs and make solving user problems easier</li>
+            <li>Make the computer system convenient to use</li>
+            <li>Use the computer hardware in an efficient manner</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Computer System Structure</h3>
+          <p>A computer system can be divided into four components:</p>
+          <ul>
+            <li>
+              <strong>Hardware</strong> - provides basic computing resources
+              (CPU, memory, I/O devices)
+            </li>
+            <li>
+              <strong>Operating System</strong> - controls and coordinates use
+              of hardware
+            </li>
+            <li>
+              <strong>Application Programs</strong> - define how system
+              resources are used
+            </li>
+            <li><strong>Users</strong> - people, machines, other computers</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Operating System Operations</h3>
+          <ul>
+            <li>OS is <strong>interrupt driven</strong></li>
+            <li>
+              <strong>Dual-mode operation</strong> separates user mode from
+              kernel mode
+            </li>
+            <li>
+              <strong>Timer</strong> prevents infinite loops and process hogging
+            </li>
+            <li>
+              <strong>Bootstrap program</strong> initializes the system at
+              startup
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Process Management</h3>
+          <p>A process is a program in execution. Key aspects include:</p>
+          <ul>
+            <li>Process needs resources (CPU, memory, I/O, files)</li>
+            <li>Single-threaded vs. multi-threaded processes</li>
+            <li>
+              OS handles process creation, deletion, suspension, resumption
+            </li>
+            <li>
+              Provides mechanisms for synchronization, communication, and
+              deadlock handling
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Memory Management</h3>
+          <p>
+            Memory management determines what is in memory and optimizes CPU
+            utilization. Activities include:
+          </p>
+          <ul>
+            <li>Tracking memory usage</li>
+            <li>Deciding which processes to move in/out of memory</li>
+            <li>Allocating and deallocating memory space</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Storage Management</h3>
+          <ul>
+            <li>
+              <strong>File-system management</strong> provides logical view of
+              information storage
+            </li>
+            <li>
+              <strong>Mass-storage management</strong> handles data that doesn't
+              fit in main memory
+            </li>
+            <li>
+              <strong>Caching</strong> copies information into faster storage
+              temporarily
+            </li>
+            <li>Storage hierarchy balances speed, cost, and volatility</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Protection and Security</h3>
+          <ul>
+            <li><strong>Protection</strong> controls access to resources</li>
+            <li>
+              <strong>Security</strong> defends against internal and external
+              attacks
+            </li>
+            <li>User IDs and group IDs determine access control</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Virtualization</h3>
+          <p>
+            Allows operating systems to run applications within other OSes. Use
+            cases include:
+          </p>
+          <ul>
+            <li>Running multiple OSes on one machine</li>
+            <li>Application development and testing</li>
+            <li>Data center management</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Distributed Systems</h3>
+          <p>
+            Collection of separate, possibly heterogeneous systems networked
+            together to create the illusion of a single system.
+          </p>
+        </div>
+
+        <div class="summary-section">
+          <h3>Computing Environments</h3>
+          <ul>
+            <li>
+              <strong>Traditional</strong> - Stand-alone general-purpose
+              machines
+            </li>
+            <li>
+              <strong>Mobile</strong> - Smartphones, tablets with additional
+              features
+            </li>
+            <li>
+              <strong>Client-Server</strong> - Servers responding to client
+              requests
+            </li>
+            <li>
+              <strong>Peer-to-Peer</strong> - All nodes act as both clients and
+              servers
+            </li>
+            <li>
+              <strong>Cloud Computing</strong> - Delivers computing as a service
+            </li>
+            <li>
+              <strong>Real-Time Embedded</strong> - Systems with fixed time
+              constraints
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Free and Open-Source Operating Systems</h3>
+          <p>
+            OSes available in source-code format (e.g., GNU/Linux, BSD UNIX).
+            Examples include:
+          </p>
+          <ul>
+            <li>GNU/Linux</li>
+            <li>BSD UNIX (core of Mac OS X)</li>
+            <li>Many others available for study and modification</li>
+          </ul>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Key Takeaway:</strong> Operating systems are essential
+            software that manage computer hardware resources and provide common
+            services for computer programs. They've evolved from simple batch
+            processing systems to complex platforms supporting virtualization,
+            distributed computing, and cloud services.
+          </p>
+        </div>
+      </div>
+
+      <div id="quiz" class="tab-content">
+        <h2>Chapter 1 Quiz - 50 Questions</h2>
+        <p>
+          Test your knowledge of Chapter 1 concepts. Select the best answer for
+          each question.
+        </p>
+
+        <div class="quiz-container" id="quizContainer">
+          <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="controls">
+          <button id="prevBtn" disabled>Previous</button>
+          <button id="nextBtn">Next</button>
+        </div>
+
+        <div class="results" id="results">
+          <h2>Quiz Results</h2>
+          <div class="score" id="score">0/50</div>
+          <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+          </div>
+          <p id="resultMessage"></p>
+          <button id="restartBtn">Restart Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>Operating Systems - Chapter 1 Summary & Quiz</p>
+        <p style="color: #002fff; font-weight: bold;">Eng \ Ebrahim Elghazaly </p>
+      </div>
+    </footer>
+
+    <script>
+      // Tab functionality
+      document.querySelectorAll(".tab-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          // Remove active class from all tabs and contents
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((btn) => btn.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-content")
+            .forEach((content) => content.classList.remove("active"));
+
+          // Add active class to clicked tab and corresponding content
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Quiz data with randomized correct answer positions
+      const quizData = [
+        {
+          question: "What is the primary role of an operating system?",
+          options: [
+            "To provide entertainment through video games",
+            "To act as an intermediary between a user and computer hardware",
+            "To manage only the computer's memory",
+            "To serve as a database management system",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Which of the following is NOT a goal of an operating system?",
+          options: [
+            "Execute user programs and make solving problems easier",
+            "Limit user access to computer resources",
+            "Make the computer system convenient to use",
+            "Use computer hardware in an efficient manner",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "A computer system can be divided into how many components?",
+          options: ["Two", "Three", "Four", "Five"],
+          correct: 2,
+        },
+        {
+          question:
+            "Which component provides basic computing resources like CPU and memory?",
+          options: [
+            "Operating System",
+            "Hardware",
+            "Application Programs",
+            "Users",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What controls and coordinates the use of hardware among applications?",
+          options: [
+            "Hardware",
+            "Operating System",
+            "Application Programs",
+            "Users",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which of these is an example of an application program?",
+          options: ["CPU", "Device driver", "Word processor", "Kernel"],
+          correct: 2,
+        },
+        {
+          question:
+            "From a user's perspective, what is the main concern regarding an operating system?",
+          options: [
+            "Resource utilization",
+            "Convenience and ease of use",
+            "Hardware coordination",
+            "Kernel operations",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the kernel?",
+          options: [
+            "The entire operating system",
+            "A type of application program",
+            "The one program running at all times on the computer",
+            "The computer's hardware",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "What is the term for software that provides additional services to application developers?",
+          options: ["Kernel", "Middleware", "Firmware", "Hardware"],
+          correct: 1,
+        },
+        {
+          question:
+            "In computer system organization, what connects CPUs and device controllers to shared memory?",
+          options: [
+            "Interrupt vector",
+            "Common bus",
+            "Device driver",
+            "Local buffer",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What manages I/O for a particular device type?",
+          options: ["CPU", "Device controller", "Main memory", "User program"],
+          correct: 1,
+        },
+        {
+          question:
+            "How does a device controller inform the CPU that it has finished an operation?",
+          options: [
+            "By sending an email",
+            "By causing an interrupt",
+            "By writing to main memory",
+            "By turning off the device",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What contains the addresses of all interrupt service routines?",
+          options: [
+            "Device controller",
+            "Interrupt vector",
+            "Local buffer",
+            "CPU register",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is a software-generated interrupt called?",
+          options: [
+            "Hardware interrupt",
+            "Trap or exception",
+            "Device interrupt",
+            "Memory interrupt",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the first program loaded when a computer is powered up?",
+          options: [
+            "Operating system kernel",
+            "Application program",
+            "Bootstrap program",
+            "Device driver",
+          ],
+          correct: 2,
+        },
+        {
+          question: "Where is the bootstrap program typically stored?",
+          options: [
+            "In main memory",
+            "On a hard disk",
+            "In ROM or EPROM",
+            "In the CPU cache",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What type of memory can the CPU access directly?",
+          options: [
+            "Secondary storage",
+            "Main memory",
+            "Hard disk",
+            "Tape drive",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which storage type is typically volatile?",
+          options: [
+            "Hard Disk Drives (HDD)",
+            "Non-volatile memory (NVM)",
+            "Main memory (DRAM)",
+            "Secondary storage",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What is the basic unit of computer storage?",
+          options: ["Byte", "Word", "Bit", "Nibble"],
+          correct: 2,
+        },
+        {
+          question: "How many bits are in a byte?",
+          options: ["4", "8", "16", "32"],
+          correct: 1,
+        },
+        {
+          question:
+            "What storage technology is faster than hard disks and nonvolatile?",
+          options: ["DRAM", "NVM devices", "Magnetic tape", "Floppy disks"],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the process of copying information into faster storage called?",
+          options: ["Spooling", "Buffering", "Caching", "Virtualization"],
+          correct: 2,
+        },
+        {
+          question: "What architecture do most modern computers use?",
+          options: [
+            "Harvard architecture",
+            "Von Neumann architecture",
+            "Turing architecture",
+            "Babbage architecture",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What allows high-speed I/O devices to transmit data directly to main memory?",
+          options: [
+            "Interrupt-driven I/O",
+            "Programmed I/O",
+            "Direct Memory Access (DMA)",
+            "Cache memory",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What is an operating system?",
+          options: [
+            "Hardware dependent",
+            "Interrupt driven",
+            "User controlled",
+            "Application specific",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What is a software error or request for OS service called?",
+          options: [
+            "Hardware interrupt",
+            "System call",
+            "Trap or exception",
+            "Device interrupt",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What organizes jobs so the CPU always has one to execute?",
+          options: [
+            "Multitasking",
+            "Multiprogramming",
+            "Multiprocessing",
+            "Multithreading",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What is a logical extension of batch systems where CPU switches jobs frequently?",
+          options: [
+            "Multiprogramming",
+            "Multitasking",
+            "Multiprocessing",
+            "Multithreading",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What allows execution of processes not completely in memory?",
+          options: ["Swapping", "Virtual memory", "Caching", "Buffering"],
+          correct: 1,
+        },
+        {
+          question: "What does dual-mode operation distinguish between?",
+          options: [
+            "User mode and system mode",
+            "User mode and kernel mode",
+            "Kernel mode and system mode",
+            "User mode and supervisor mode",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What prevents a process from hogging resources?",
+          options: ["Interrupt", "Timer", "Mode bit", "Bootstrap"],
+          correct: 1,
+        },
+        {
+          question: "What is a program in execution called?",
+          options: ["Program", "Process", "Thread", "Task"],
+          correct: 1,
+        },
+        {
+          question: "What type of process has one program counter?",
+          options: [
+            "Multi-threaded process",
+            "Single-threaded process",
+            "Multi-process system",
+            "Parallel process",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What does memory management determine?",
+          options: [
+            "Which processes to create",
+            "What is in memory and when",
+            "How to allocate CPU time",
+            "Which files to access",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What provides a uniform, logical view of information storage?",
+          options: [
+            "Memory management",
+            "Process management",
+            "File-system management",
+            "I/O management",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What is the logical storage unit in a file system?",
+          options: ["Sector", "Track", "File", "Directory"],
+          correct: 2,
+        },
+        {
+          question:
+            "What is used to store data that doesn't fit in main memory?",
+          options: ["Cache", "Registers", "Disks", "ROM"],
+          correct: 2,
+        },
+        {
+          question:
+            "What mechanism controls access of processes or users to resources?",
+          options: [
+            "Security",
+            "Protection",
+            "Virtualization",
+            "Synchronization",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What defends the system against internal and external attacks?",
+          options: [
+            "Protection",
+            "Security",
+            "Virtualization",
+            "Authentication",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What allows operating systems to run applications within other OSes?",
+          options: [
+            "Multitasking",
+            "Multiprocessing",
+            "Virtualization",
+            "Distributed systems",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "What is a collection of separate, networked systems called?",
+          options: [
+            "Virtual system",
+            "Distributed system",
+            "Multiprocessor system",
+            "Clustered system",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the most common communications protocol in networks?",
+          options: ["HTTP", "FTP", "TCP/IP", "SMTP"],
+          correct: 2,
+        },
+        {
+          question:
+            "What type of multiprocessing has each processor performing all tasks?",
+          options: [
+            "Asymmetric Multiprocessing",
+            "Symmetric Multiprocessing",
+            "Distributed Processing",
+            "Parallel Processing",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What type of computing delivers services across a network?",
+          options: [
+            "Client-Server",
+            "Peer-to-Peer",
+            "Cloud Computing",
+            "Distributed Computing",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What does SaaS stand for in cloud computing?",
+          options: [
+            "System as a Service",
+            "Software as a Service",
+            "Storage as a Service",
+            "Server as a Service",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What type of systems have well-defined fixed time constraints?",
+          options: [
+            "Distributed systems",
+            "Real-time embedded systems",
+            "Mobile systems",
+            "Cloud systems",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which organization started the free software movement?",
+          options: [
+            "Open Source Initiative",
+            "Free Software Foundation",
+            "Linux Foundation",
+            "World Wide Web Consortium",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the native unit of data for a computer architecture?",
+          options: ["Bit", "Byte", "Word", "Nibble"],
+          correct: 2,
+        },
+        {
+          question:
+            "Which data structure has search performance of O(lg n) when balanced?",
+          options: [
+            "Singly linked list",
+            "Hash map",
+            "Binary search tree",
+            "Bitmap",
+          ],
+          correct: 2,
+        },
+      ];
+
+      // Quiz functionality
+      let currentQuestion = 0;
+      let userAnswers = new Array(quizData.length).fill(null);
+      let quizSubmitted = false;
+
+      // Initialize quiz
+      function initializeQuiz() {
+        const quizContainer = document.getElementById("quizContainer");
+        quizContainer.innerHTML = "";
+
+        quizData.forEach((questionData, index) => {
+          const questionElement = document.createElement("div");
+          questionElement.className = "question";
+          questionElement.innerHTML = `
+                    ${questionData.question}
+                    <div class="options">
+                        ${questionData.options
+                          .map(
+                            (option, optIndex) => `
+                            <div class="option" data-index="${optIndex}">
+                                ${option}
+                            </div>
+                        `
+                          )
+                          .join("")}
+                    </div>
+                    <div class="feedback"></div>
+                `;
+          quizContainer.appendChild(questionElement);
+        });
+
+        // Add event listeners to options
+        document.querySelectorAll(".option").forEach((option) => {
+          option.addEventListener("click", function () {
+            if (quizSubmitted) return;
+
+            const questionIndex = Array.from(
+              this.closest(".question").parentNode.children
+            ).indexOf(this.closest(".question"));
+            const optionIndex = parseInt(this.dataset.index);
+
+            // Clear previous selection for this question
+            const options = this.parentNode.querySelectorAll(".option");
+            options.forEach((opt) => opt.classList.remove("selected"));
+
+            // Select current option
+            this.classList.add("selected");
+
+            // Store user's answer
+            userAnswers[questionIndex] = optionIndex;
+
+            // Show immediate feedback
+            showImmediateFeedback(questionIndex);
+
+            // Update navigation buttons
+            updateNavigation();
+          });
+        });
+
+        // Show first question
+        showQuestion(0);
+        updateNavigation();
+      }
+
+      // Show specific question
+      function showQuestion(index) {
+        const questions = document.querySelectorAll(".question");
+        questions.forEach((question, i) => {
+          question.style.display = i === index ? "block" : "none";
+        });
+
+        // Update current question indicator
+        currentQuestion = index;
+
+        // Update navigation buttons
+        updateNavigation();
+
+        // Show feedback if quiz is submitted
+        if (quizSubmitted) {
+          showFeedback(index);
+        }
+      }
+
+      // Show immediate feedback for a question
+      function showImmediateFeedback(index) {
+        const questionElement = document.querySelectorAll(".question")[index];
+        const options = questionElement.querySelectorAll(".option");
+        const feedback = questionElement.querySelector(".feedback");
+        const correctIndex = quizData[index].correct;
+        const userAnswer = userAnswers[index];
+
+        // Clear previous styling
+        options.forEach((option) => {
+          option.classList.remove("correct", "incorrect");
+        });
+
+        // Apply correct/incorrect styling
+        options[correctIndex].classList.add("correct");
+
+        if (userAnswer !== null && userAnswer !== correctIndex) {
+          options[userAnswer].classList.add("incorrect");
+        }
+
+        // Show feedback message
+        if (userAnswer === correctIndex) {
+          feedback.textContent = "Correct!";
+          feedback.className = "feedback correct";
+        } else {
+          feedback.innerHTML = `Incorrect. <span class="correct-answer">Correct answer: ${quizData[index].options[correctIndex]}</span>`;
+          feedback.className = "feedback incorrect";
+        }
+      }
+
+      // Update navigation buttons
+      function updateNavigation() {
+        document.getElementById("prevBtn").disabled = currentQuestion === 0;
+        document.getElementById("nextBtn").textContent =
+          currentQuestion === quizData.length - 1 ? "Submit" : "Next";
+      }
+
+      // Show feedback for a question (for submitted quiz)
+      function showFeedback(index) {
+        const questionElement = document.querySelectorAll(".question")[index];
+        const options = questionElement.querySelectorAll(".option");
+        const feedback = questionElement.querySelector(".feedback");
+
+        // Clear previous styling
+        options.forEach((option) => {
+          option.classList.remove("correct", "incorrect");
+        });
+
+        // Apply correct/incorrect styling
+        const correctIndex = quizData[index].correct;
+        options[correctIndex].classList.add("correct");
+
+        if (
+          userAnswers[index] !== null &&
+          userAnswers[index] !== correctIndex
+        ) {
+          options[userAnswers[index]].classList.add("incorrect");
+        }
+
+        // Show feedback message
+        if (userAnswers[index] === correctIndex) {
+          feedback.textContent = "Correct!";
+          feedback.className = "feedback correct";
+        } else {
+          feedback.innerHTML = `Incorrect. <span class="correct-answer">Correct answer: ${quizData[index].options[correctIndex]}</span>`;
+          feedback.className = "feedback incorrect";
+        }
+      }
+
+      // Calculate and display results
+      function showResults() {
+        const correctAnswers = userAnswers.reduce((count, answer, index) => {
+          return count + (answer === quizData[index].correct ? 1 : 0);
+        }, 0);
+
+        const scoreElement = document.getElementById("score");
+        const progressElement = document.getElementById("progress");
+        const resultMessage = document.getElementById("resultMessage");
+
+        scoreElement.textContent = `${correctAnswers}/${quizData.length}`;
+        progressElement.style.width = `${
+          (correctAnswers / quizData.length) * 100
+        }%`;
+
+        let message = "";
+        if (correctAnswers === quizData.length) {
+          message = "Perfect! You have mastered Chapter 1 concepts.";
+        } else if (correctAnswers >= quizData.length * 0.8) {
+          message = "Excellent! You have a strong understanding of Chapter 1.";
+        } else if (correctAnswers >= quizData.length * 0.6) {
+          message =
+            "Good job! You have a solid foundation but could review some concepts.";
+        } else {
+          message = "Keep studying! Review the chapter summary and try again.";
+        }
+
+        resultMessage.textContent = message;
+        document.getElementById("results").style.display = "block";
+      }
+
+      // Event listeners for navigation
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (currentQuestion > 0) {
+          showQuestion(currentQuestion - 1);
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (currentQuestion < quizData.length - 1) {
+          showQuestion(currentQuestion + 1);
+        } else {
+          // Submit quiz
+          quizSubmitted = true;
+
+          // Show feedback for all questions
+          for (let i = 0; i < quizData.length; i++) {
+            showFeedback(i);
+          }
+
+          // Show all questions
+          document.querySelectorAll(".question").forEach((question) => {
+            question.style.display = "block";
+          });
+
+          // Hide navigation buttons
+          document.querySelector(".controls").style.display = "none";
+
+          // Show results
+          showResults();
+        }
+      });
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        // Reset quiz state
+        currentQuestion = 0;
+        userAnswers = new Array(quizData.length).fill(null);
+        quizSubmitted = false;
+
+        // Hide results
+        document.getElementById("results").style.display = "none";
+
+        // Show navigation buttons
+        document.querySelector(".controls").style.display = "flex";
+
+        // Reinitialize quiz
+        initializeQuiz();
+      });
+
+      // Initialize the quiz when the page loads
+      initializeQuiz();
+    </script>
+  </body>
+</html>
